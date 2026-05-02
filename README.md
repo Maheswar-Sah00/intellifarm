@@ -1,542 +1,549 @@
 # IntelliFarm
 
-A complete application for FarmSight - Early signals. Better decisions.
+*Early signals. Better decisions.*
 
-## Table of Contents
+A complete application for **FarmSight** that helps farmers monitor crop health, receive alerts, analyze weather data, and make AI-powered farming decisions.
 
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Backend Setup](#backend-setup)
-- [Database Setup](#database-setup)
-- [API Endpoints](#api-endpoints)
-- [ML Models](#ml-models)
-- [Real-Time Data Integration](#real-time-data-integration)
-- [Alerts System](#alerts-system)
-- [Development Guide](#development-guide)
-- [Production Checklist](#production-checklist)
+---
 
-## Project Overview
+# Table of Contents
 
-IntelliFarm is a comprehensive farm management system that provides:
-- Real-time weather and satellite data monitoring
-- ML-powered crop recommendations and disease detection
-- Automated alerts for weather, pests, and crop health
-- Activity logging and irrigation scheduling
-- Market price insights and agricultural resources
+* [Project Overview](#project-overview)
+* [Features](#features)
+* [Tech Stack](#tech-stack)
+* [Project Structure](#project-structure)
+* [Getting Started](#getting-started)
+* [Backend Setup](#backend-setup)
+* [Database Setup](#database-setup)
+* [API Endpoints](#api-endpoints)
+* [ML Models](#ml-models)
+* [Real-Time Data Integration](#real-time-data-integration)
+* [Alerts System](#alerts-system)
+* [Development Guide](#development-guide)
+* [Production Checklist](#production-checklist)
 
-## Features
+---
 
-- **Landing Page** with hero, how it works, and demo sections
-- **Authentication** with phone number signup and OTP verification
-- **Onboarding Flow** for adding farms with map integration
-- **Farm Management** with health scores, alerts, and analytics
-- **Photo Upload** with AI-powered ML analysis
-- **Activity Logging** for irrigation, fertilizer, and other activities
-- **Action Scheduling** for irrigation and inspections
-- **Alerts Center** with filtering and bulk actions
-- **Insights Dashboard** with aggregated analytics
-- **Resources** with help articles and video demos
-- **Settings** with language, notifications, and accessibility options
-- **PWA Support** with offline capabilities
-- **Internationalization** (English, Hindi, Telugu)
-- **Error Handling** for edge cases
+# Project Overview
 
-## Tech Stack
+**IntelliFarm** is a full-stack smart agriculture platform designed to provide:
 
-- **Frontend**: Next.js 14+ with App Router, TypeScript, Tailwind CSS, shadcn/ui components
-- **State Management**: Zustand
-- **Maps**: React Leaflet for maps
-- **Charts**: Recharts for data visualization
-- **PWA**: next-pwa for PWA support
-- **Backend**: Next.js API routes, PostgreSQL database
-- **ML**: Python with scikit-learn, YOLO for disease detection
-- **External APIs**: Tavily (web search), OpenWeatherMap, Google Earth Engine, SoilGrids
+* Real-time weather monitoring
+* Satellite crop health tracking
+* Machine learning crop recommendations
+* Disease detection using AI
+* Intelligent alert systems
+* Irrigation and farm activity management
+* Market price insights for crops
 
-## Project Structure
+The platform integrates **weather APIs, satellite data, machine learning models, and real-time alerts** to support smarter agricultural decisions.
+
+---
+
+# Features
+
+* **Landing Page**
+  * Hero section
+  * Product explanation
+  * Interactive demo
+
+* **Authentication**
+  * Phone number signup
+  * OTP verification
+
+* **Farm Onboarding**
+  * Map-based farm location selection
+  * Farm metadata configuration
+
+* **Farm Dashboard**
+  * Health scores
+  * NDVI satellite analytics
+  * Alert notifications
+
+* **AI Photo Analysis**
+  * Upload crop images
+  * ML disease detection
+
+* **Activity Logging**
+  * Irrigation
+  * Fertilizer
+  * Farm inspections
+
+* **Scheduled Actions**
+  * Automated reminders
+  * Irrigation planning
+
+* **Alerts Center**
+  * Filter alerts
+  * Bulk resolve alerts
+
+* **Insights Dashboard**
+  * Aggregated farm analytics
+  * Trend visualizations
+
+* **Resources Section**
+  * Farming articles
+  * Educational videos
+
+* **Settings**
+  * Language options
+  * Accessibility options
+  * Notification preferences
+
+* **Progressive Web App (PWA)**
+  * Offline support
+  * Mobile install support
+
+* **Internationalization**
+
+$$
+Languages = \{English, Hindi, Telugu\}
+$$
+
+---
+
+# Tech Stack
+
+## Frontend
+
+* Next.js 14+ (App Router)
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* Zustand (state management)
+* React Leaflet (maps)
+* Recharts (data visualization)
+* next-pwa
+
+## Backend
+
+* Next.js API Routes
+* PostgreSQL database
+* Node.js runtime
+
+## Machine Learning
+
+* Python
+* scikit-learn
+* YOLO object detection
+
+## External APIs
+
+* OpenWeatherMap
+* Google Earth Engine
+* SoilGrids
+* Tavily Web Search
+
+---
+
+# Project Structure
 
 ```
 DatanyxHack/
-├── backend/              # All backend source code
+│
+├── backend/
 │   ├── app/
-│   │   └── api/          # API routes (source files)
-│   ├── db/               # Database configuration & queries
-│   ├── services/         # Backend services (ML, soil)
-│   ├── middleware/       # Authentication middleware
-│   ├── migrations/       # Database migrations
-│   ├── models/           # ML model files
-│   └── utils/            # Backend utilities (OTP, upload)
+│   │   └── api/
+│   ├── db/
+│   ├── services/
+│   ├── middleware/
+│   ├── migrations/
+│   ├── models/
+│   └── utils/
 │
-├── frontend/             # All frontend source code
-│   ├── app/              # Next.js pages (source files)
-│   ├── components/       # React components
-│   ├── lib/              # Frontend libraries (API client, hooks, store)
-│   ├── public/           # Public assets
-│   ├── locales/          # Translation files
-│   └── assets/           # Image assets
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   ├── public/
+│   ├── locales/
+│   └── assets/
 │
-├── app/                  # ⚠️ SYMLINKS ONLY (Next.js requirement)
+├── app/
 │   ├── api -> ../backend/app/api
 │   └── * -> ../frontend/app/*
 │
-├── scripts/              # ML training and utility scripts
+├── scripts/
 │   ├── train_crop_model.py
 │   ├── train_disease_model.py
 │   └── detect_disease.py
 │
-└── types/                # Shared TypeScript types
+└── types/
 ```
 
-**Important Notes:**
-1. The `app/` directory at root contains ONLY symlinks - all actual source files are in `backend/` and `frontend/`
-2. Edit files in `backend/` and `frontend/` - never edit files directly in the root `app/` directory
-3. Next.js requires `app/` at root - this is a framework requirement, so we use symlinks to maintain clean organization
+### Important Notes
 
-## Getting Started
+* The root `app/` directory contains **only symlinks**
+* All development should occur inside:
 
-### Prerequisites
+```
+backend/
+frontend/
+```
 
-- Node.js 18+ installed
-- PostgreSQL 12+ installed and running
-- npm or yarn package manager
-- Python 3.8+ (for ML models)
+---
 
-### Installation
+# Getting Started
 
-1. **Install dependencies:**
+## Prerequisites
+
+* Node.js ≥ 18
+* PostgreSQL ≥ 12
+* Python ≥ 3.8
+* npm or yarn
+
+---
+
+# Installation
+
+## Install Dependencies
+
 ```bash
 npm install
 ```
 
-2. **Set up environment variables:**
+## Setup Environment Variables
+
 ```bash
 cp .env.local.example .env.local
 ```
 
-Update `.env.local` with your configuration:
+Example configuration:
+
 ```env
 # Database
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=farmsight
 DB_USER=postgres
-DB_PASSWORD=your_password_here
+DB_PASSWORD=your_password
 DB_SSL=false
 
 # Authentication
-JWT_SECRET=your_jwt_secret_key_here_change_in_production
+JWT_SECRET=your_jwt_secret
 
-# External APIs (optional - for real-time data)
-OPENWEATHERMAP_API_KEY=your_key_here
-GOOGLE_EARTH_ENGINE_SERVICE_ACCOUNT_KEY=path/to/service-account-key.json
-GOOGLE_CLOUD_PROJECT_ID=your-gcp-project-id
-TAVILY_API_KEY=your_tavily_key_here
+# APIs
+OPENWEATHERMAP_API_KEY=your_key
+GOOGLE_EARTH_ENGINE_SERVICE_ACCOUNT_KEY=path/to/key.json
+GOOGLE_CLOUD_PROJECT_ID=project_id
+TAVILY_API_KEY=your_key
 
-# File Uploads
+# File Upload
 UPLOAD_DIR=public/uploads
 ```
 
-3. **Run the development server:**
+---
+
+# Run Development Server
+
 ```bash
 npm run dev
 ```
 
-4. **Open [http://localhost:3000](http://localhost:3000)** in your browser.
+Open:
 
-## Backend Setup
+```
+http://localhost:3000
+```
 
-### Database Setup
+---
 
-1. **Create PostgreSQL Database:**
+# Backend Setup
+
+## Create PostgreSQL Database
+
 ```bash
 createdb farmsight
 ```
 
-2. **Run Database Migrations:**
+## Run Migrations
+
 ```bash
 npm run migrate
 ```
 
 Or manually:
+
 ```bash
 psql -d farmsight -f backend/migrations/001_initial_schema.sql
 ```
 
-### Database Schema
+---
 
-The database includes 9 main tables:
-- `users` - User accounts and authentication
-- `farms` - Farm locations and details
-- `alerts` - Generated alerts for farms
-- `activities` - Activity logs (irrigation, fertilizer, etc.)
-- `scheduled_actions` - Scheduled irrigation and inspections
-- `ml_results` - ML analysis results for photos
-- `weather_data` - Cached weather data
-- `satellite_data` - Cached satellite/NDVI data
-- `irrigation_data` - Irrigation records
+# Database Schema
 
-## API Endpoints
+The system contains **9 main tables**
 
-### Authentication
-- `POST /api/auth/signup` - Sign up with phone number
-- `POST /api/auth/verify` - Verify OTP
-- `GET /api/auth/me` - Get current user (requires auth)
+* users
+* farms
+* alerts
+* activities
+* scheduled_actions
+* ml_results
+* weather_data
+* satellite_data
+* irrigation_data
 
-### Farms
-- `GET /api/farms` - List all farms (requires auth)
-- `POST /api/farms` - Create new farm (requires auth)
-- `GET /api/farms/[id]` - Get farm by ID (requires auth)
-- `PATCH /api/farms/[id]` - Update farm (requires auth)
-- `DELETE /api/farms/[id]` - Delete farm (requires auth)
+---
 
-### Alerts
-- `GET /api/alerts?farmId=<id>` - Get alerts (optional farm filter)
-- `GET /api/alerts/[id]` - Get alert by ID
-- `PATCH /api/alerts/[id]` - Resolve alert
-- `POST /api/alerts/bulk` - Bulk resolve alerts
-- `GET /api/alerts/generate?farmId=<id>` - Generate alerts for farm
-- `GET /api/alerts/generate` - Generate alerts for all farms
+# API Endpoints
 
-### Photos
-- `POST /api/photos/upload` - Upload photo and get ML analysis
-- `GET /api/photos/[id]` - Get ML result by ID
+## Authentication
 
-### Weather
-- `GET /api/weather?farmId=<id>&days=<n>` - Get weather data for farm
-- `GET /api/weather/forecast?lat=<lat>&lng=<lng>&days=<n>` - Get forecast by location
-- `GET /api/weather/current?lat=<lat>&lng=<lng>` - Get current weather
+```
+POST /api/auth/signup
+POST /api/auth/verify
+GET  /api/auth/me
+```
 
-### Satellite
-- `GET /api/satellite?farmId=<id>&days=<n>` - Get satellite data for farm
-- `GET /api/satellite/trend?lat=<lat>&lng=<lng>` - Get NDVI trend by location
+## Farms
 
-### Activities
-- `GET /api/activities?farmId=<id>` - Get activities for farm
-- `POST /api/activities` - Create activity
-- `GET /api/activities/[id]` - Get activity by ID
-- `PATCH /api/activities/[id]` - Update activity
-- `DELETE /api/activities/[id]` - Delete activity
+```
+GET    /api/farms
+POST   /api/farms
+GET    /api/farms/[id]
+PATCH  /api/farms/[id]
+DELETE /api/farms/[id]
+```
 
-### Scheduled Actions
-- `GET /api/scheduled-actions?farmId=<id>` - Get scheduled actions
-- `POST /api/scheduled-actions` - Create scheduled action
-- `GET /api/scheduled-actions/[id]` - Get action by ID
-- `PATCH /api/scheduled-actions/[id]` - Update action
-- `DELETE /api/scheduled-actions/[id]` - Delete action
+## Alerts
 
-### Irrigation
-- `GET /api/irrigation?farmId=<id>` - Get irrigation data
-- `GET /api/irrigation?stats=true` - Get irrigation statistics
+```
+GET  /api/alerts
+GET  /api/alerts/[id]
+PATCH /api/alerts/[id]
+POST /api/alerts/bulk
+GET /api/alerts/generate
+```
 
-### Crop Recommendations
-- `GET /api/crop-recommendations?lat=<lat>&lng=<lng>` - Get crop recommendations
+## Photos
 
-### Market Prices
-- `GET /api/market-prices?crop=<crop_name>` - Get market prices
+```
+POST /api/photos/upload
+GET  /api/photos/[id]
+```
 
-### Search (Tavily Integration)
-- `GET /api/search?query=<query>&type=<type>&maxResults=<n>` - Web search
-- `POST /api/search` - Web search with advanced options
+## Weather
 
-### Chat
-- `POST /api/chat` - Chat with AI assistant
+```
+GET /api/weather
+GET /api/weather/current
+GET /api/weather/forecast
+```
 
-### Text-to-Speech
-- `POST /api/tts` - Convert text to speech
+## Satellite
 
-## ML Models
+```
+GET /api/satellite
+GET /api/satellite/trend
+```
 
-### Crop Recommendation Model
+## Activities
 
-The system uses a machine learning model to predict crop suitability based on soil properties and weather conditions.
+```
+GET /api/activities
+POST /api/activities
+PATCH /api/activities/[id]
+DELETE /api/activities/[id]
+```
 
-**Training:**
+## Irrigation
+
+```
+GET /api/irrigation
+GET /api/irrigation?stats=true
+```
+
+---
+
+# ML Models
+
+## Crop Recommendation Model
+
+The system predicts crop suitability using a **Random Forest algorithm**.
+
+Feature vector:
+
+$$
+X = [soil\_nitrogen, soil\_phosphorus, soil\_potassium, rainfall, temperature]
+$$
+
+Output:
+
+$$
+CropSuitabilityScore \in [0,100]
+$$
+
+Training command:
+
 ```bash
 npm run train:model
 ```
 
-Or directly:
+or
+
 ```bash
 python scripts/train_crop_model.py
 ```
 
-**Model Location:** `backend/models/crop-recommendation-model.json`
+---
 
-**Features:**
-- Predicts suitability scores (0-100) for crops
-- Predicts yield and sustainability scores
-- Uses Random Forest algorithm
-- Trained on `farmer_advisor_dataset.csv`
+## Disease Detection Model
 
-**Testing:**
-```bash
-source venv/bin/activate
-python scripts/test_model.py
-```
+YOLO-based detection model for crop disease identification.
 
-### Disease Detection Model
+Training:
 
-YOLO-based model for detecting plant diseases from uploaded images.
-
-**Training:**
 ```bash
 ./venv/bin/python scripts/train_disease_model.py --epochs 50 --model-size s
 ```
 
-**Testing:**
+Testing:
+
 ```bash
 ./venv/bin/python scripts/detect_disease.py image.jpg
 ```
 
-**Model Location:** `backend/models/disease_detection_best.pt`
+Dataset:
 
-**Dataset:** `PlantDiseases100x100/` (30 disease classes, 2,330 training images)
-
-**Features:**
-- Detects 30 different plant diseases
-- Returns bounding boxes and confidence scores
-- Provides suggested actions for each detection
-
-## Real-Time Data Integration
-
-### Weather APIs
-
-**OpenWeatherMap** (Recommended)
-- Free tier: 1,000 calls/day
-- Features: Current weather, forecasts, alerts
-- Setup: Sign up at https://openweathermap.org/api
-- Add to `.env.local`: `OPENWEATHERMAP_API_KEY=your_key`
-
-**WeatherAPI.com** (Alternative)
-- Free tier: 1 million calls/month
-- Good for high volume usage
-
-### Satellite APIs
-
-**Google Earth Engine** (Recommended)
-- Free for research, education, and non-commercial use
-- Features: Sentinel-2, Landsat, MODIS, extensive historical archives, high-quality NDVI calculations
-- Setup:
-  1. Create a Google Cloud project at https://console.cloud.google.com/
-  2. Enable Earth Engine API in your project
-  3. Create a service account:
-     - Go to IAM & Admin > Service Accounts
-     - Create a new service account
-     - Grant it "Earth Engine User" role
-     - Create and download a JSON key file
-  4. Add to `.env.local`:
-     - `GOOGLE_EARTH_ENGINE_SERVICE_ACCOUNT_KEY=path/to/service-account-key.json` (relative to project root or absolute path)
-     - `GOOGLE_CLOUD_PROJECT_ID=your-gcp-project-id`
-- Documentation: https://developers.google.com/earth-engine/guides/rest_api
-- Benefits: Better data quality, extensive historical data, reliable NDVI calculations, better coverage
-
-**AgroMonitoring** (Optional)
-- Real-time soil moisture and temperature data
-- Requires API key: `AGROMONITORING_API_KEY`
-- Get API key from: https://agromonitoring.com/
-- Note: Currently used as a fallback option (doesn't provide texture data)
-
-### Tavily API Integration
-
-Tavily provides real-time web search capabilities for:
-- Current market prices
-- Latest agricultural news
-- Real-time information
-- Market trends
-
-**Setup:**
-1. Get API key from Tavily
-2. Add to `.env.local`: `TAVILY_API_KEY=your_key`
-3. The chat assistant automatically uses Tavily for real-time queries
-
-**Usage:**
-```typescript
-// Via API
-GET /api/search?query=current+rice+prices&type=market
-
-// In code
-import { TavilyService } from '@/backend/services/tavily-service';
-const tavilyService = new TavilyService();
-const result = await tavilyService.search({ query: 'latest agricultural techniques' });
+```
+PlantDiseases100x100
 ```
 
-## Alerts System
+* 30 disease classes  
+* 2330 training images  
 
-The alerts system automatically monitors real-time data and generates intelligent alerts for farms.
+---
 
-### Alert Types
+# Real-Time Data Integration
 
-- **Weather**: Heatwaves, frost, extreme temperatures
-- **Water Stress**: Drought, excessive rainfall, irrigation issues
-- **Pest**: High pest probability based on ML predictions
-- **Disease**: Crop health decline, disease risk
-- **Nutrient**: Nutrient deficiency, soil degradation
-- **Other**: General crop health issues
+## Weather APIs
 
-### Alert Severity Levels
+### OpenWeatherMap
 
-- **info**: Informational - Monitor conditions
-- **warn**: Warning - Action recommended soon
-- **critical**: Critical - Immediate action required
+Free tier:
 
-### Alert Generation
-
-Alerts are automatically generated when:
-1. Farm dashboard is loaded
-2. Real-time data is updated
-3. Manual trigger via API: `GET /api/alerts/generate?farmId=<id>`
-
-### Alert Rules
-
-**Weather Alerts:**
-- Heatwave: 2+ days with temp > 35°C
-- Frost: 2+ days with temp < 10°C
-- Excessive Rainfall: 2+ days with >50mm rain
-- Drought: <20mm rainfall over 7+ days
-
-**Satellite Alerts:**
-- Crop Health Declining: NDVI trend decreasing AND current < average - 0.1
-- Low Health Score: Health score < 50
-
-**Water Stress:**
-- High Water Stress: Risk > 60%
-- Drought Risk: Risk = high
-
-**Soil Alerts:**
-- Soil Degradation: Index > 60
-- Low Soil Moisture: Moisture level = Dry
-
-**Risk-Based:**
-- Pest Risk: Probability > 60%
-- Nutrient Deficiency: Likelihood > 60%
-- Temperature Stress: > 60%
-
-## Development Guide
-
-### Running the Project
-
-**Important: Run from Root Directory!**
-
-```bash
-# From the root directory (DatanyxHack/)
-npm run dev
+```
+1000 calls/day
 ```
 
-This single command starts:
-- Frontend (Next.js pages)
-- Backend API routes
-- Database connections
-- Everything together
+Setup:
 
-### Development Workflow
+```
+OPENWEATHERMAP_API_KEY=your_key
+```
 
-1. **Start dev server** (from root):
+---
+
+## Satellite Data
+
+### Google Earth Engine
+
+Provides:
+
+* Sentinel-2 imagery
+* Landsat imagery
+* NDVI vegetation analysis
+
+NDVI calculation:
+
+$$
+NDVI = \frac{NIR - RED}{NIR + RED}
+$$
+
+---
+
+# Alerts System
+
+The alert system continuously monitors environmental data.
+
+## Alert Types
+
+* Weather
+* Water Stress
+* Pest Risk
+* Disease Risk
+* Nutrient Deficiency
+
+## Severity Levels
+
+* info
+* warn
+* critical
+
+---
+
+# Development Guide
+
+Run project from root directory:
+
 ```bash
 npm run dev
 ```
 
-2. **Make changes:**
-   - Frontend code: Edit files in `frontend/`
-   - Backend code: Edit files in `backend/`
-   - API routes: Edit files in `backend/app/api/`
+Development workflow:
 
-3. **Hot reload**: Next.js automatically reloads on file changes
+1. Start dev server
+2. Edit frontend or backend code
+3. Next.js automatically reloads
 
-4. **Database**: Already connected via `.env.local`
+---
 
-### Testing
+# Testing
 
-**Test Signup Flow:**
+## Signup Flow
+
 ```bash
-# 1. Sign up
-curl -X POST http://localhost:3000/api/auth/signup \
-  -H "Content-Type: application/json" \
-  -d '{"phone": "9876543210", "name": "Test User"}'
-
-# 2. Verify OTP (use OTP from response in dev mode)
-curl -X POST http://localhost:3000/api/auth/verify \
-  -H "Content-Type: application/json" \
-  -d '{"phone": "9876543210", "otp": "123456"}'
-
-# 3. Use token for authenticated requests
-curl http://localhost:3000/api/farms \
-  -H "Authorization: Bearer <token>"
+curl -X POST http://localhost:3000/api/auth/signup
 ```
 
-**Test ML Models:**
-```bash
-# Test crop recommendation model
-source venv/bin/activate
-python scripts/test_model.py
+Verify OTP:
 
-# Test disease detection
-./venv/bin/python scripts/detect_disease.py image.jpg
+```bash
+curl -X POST http://localhost:3000/api/auth/verify
 ```
 
-### File Uploads
+---
 
-Photo uploads are saved to `frontend/public/uploads/` directory. Make sure this directory exists and is writable.
+# File Uploads
 
-### Troubleshooting
+Uploaded images are stored in:
 
-**Database Connection Errors:**
-- Check PostgreSQL is running: `brew services list | grep postgresql`
-- Start PostgreSQL: `brew services start postgresql`
-- Verify `.env.local` has correct credentials
+```
+frontend/public/uploads/
+```
 
-**Import Errors:**
-- Make sure TypeScript paths in `tsconfig.json` are correct
-- Restart the dev server after changing `tsconfig.json`
+---
 
-**API Routes Don't Work:**
-- Check symlinks: `ls -la app/api`
-- Verify backend files exist: `ls backend/app/api`
+# Production Checklist
 
-**404 Errors:**
-- Clear Next.js cache: `rm -rf .next`
-- Restart dev server: `npm run dev`
+* Change `JWT_SECRET`
+* Disable OTP in API responses
+* Integrate SMS gateway
+* Configure cloud storage
+* Enable HTTPS
+* Add rate limiting
+* Setup monitoring
+* Configure CI/CD pipeline
 
-**Model Not Loading:**
-- Check model file exists: `ls -lh backend/models/crop-recommendation-model.json`
-- Verify virtual environment: `source venv/bin/activate`
-- Check Python dependencies: `pip install -r requirements-ml.txt`
+---
 
-## Production Checklist
+# Notes
 
-Before deploying to production:
+* Full-stack architecture
+* PostgreSQL persistent storage
+* ML inference supported
+* Satellite NDVI analytics
+* Progressive Web App enabled
 
-- [ ] Change `JWT_SECRET` in `.env.local` to a strong random value
-- [ ] Remove OTP from API responses (currently shown in dev mode)
-- [ ] Set up real SMS service for OTP delivery
-- [ ] Configure cloud storage for file uploads (S3, Cloudinary)
-- [ ] Integrate real ML model for photo analysis
-- [ ] Set up real weather/satellite API integrations
-- [ ] Add rate limiting
-- [ ] Configure CORS properly
-- [ ] Set up database backups
-- [ ] Use environment-specific database credentials
-- [ ] Enable HTTPS
-- [ ] Set up monitoring and logging
-- [ ] Configure CDN for static assets
-- [ ] Set up CI/CD pipeline
+---
 
-## Notes
+# License
 
-- This is a full-stack implementation with real database and ML models
-- Map integration uses React Leaflet (OpenStreetMap)
-- ML results use trained models when available, fallback to mock data
-- All data persists in PostgreSQL database
-- PWA features are configured but may require HTTPS in production
-- OTP is shown in API responses in development mode (remove in production)
+Add your license here.
 
-## License
+---
 
-[Add your license here]
+# Contributing
 
-## Contributing
-
-[Add contributing guidelines here]
-#   z e n i t h  
- 
+Pull requests and issues are welcome.
