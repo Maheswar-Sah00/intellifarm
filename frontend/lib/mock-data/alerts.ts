@@ -1,0 +1,61 @@
+import type { Alert } from '@/types';
+
+export const mockAlerts: Alert[] = [
+  {
+    id: '1',
+    farmId: '2',
+    farmName: 'South Plot',
+    type: 'water_stress',
+    severity: 'critical',
+    title: 'Moisture Drop Detected',
+    message: 'Irrigate within 24 hrs',
+    reasoning: 'NDVI dropped 18% vs 7-day avg; no rain; temp rise; likely water stress',
+    dataSources: ['Satellite NDVI', 'Weather API', 'Historical patterns'],
+    recommendedActions: [
+      'Irrigate immediately using drip system',
+      'Check soil moisture at 15cm depth',
+      'Monitor for next 48 hours',
+    ],
+    confidence: 82,
+    timestamp: new Date(Date.now() - 3600000).toISOString(),
+    resolved: false,
+  },
+  {
+    id: '2',
+    farmId: '1',
+    farmName: 'North Field',
+    type: 'pest',
+    severity: 'warn',
+    title: 'Early Pest Signs',
+    message: 'Inspect north plot',
+    reasoning: 'ML model detected early blight patterns in uploaded photo with 78% confidence',
+    dataSources: ['ML Image Analysis', 'Photo upload'],
+    recommendedActions: [
+      'Inspect affected area manually',
+      'Consider organic pesticide if confirmed',
+      'Take sample for expert review',
+    ],
+    confidence: 78,
+    timestamp: new Date(Date.now() - 7200000).toISOString(),
+    resolved: false,
+  },
+  {
+    id: '3',
+    farmId: '1',
+    farmName: 'North Field',
+    type: 'nutrient',
+    severity: 'info',
+    title: 'Fertilizer Due',
+    message: 'Schedule fertilizer application',
+    reasoning: 'Based on planting date and crop growth stage, fertilizer application is recommended',
+    dataSources: ['Crop calendar', 'Growth stage analysis'],
+    recommendedActions: [
+      'Apply NPK fertilizer as per schedule',
+      'Water after application',
+    ],
+    confidence: 90,
+    timestamp: new Date(Date.now() - 86400000).toISOString(),
+    resolved: false,
+  },
+];
+

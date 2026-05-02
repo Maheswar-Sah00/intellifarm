@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: farmsight-backend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Database configuration - set these in Render dashboard
+      # - key: DB_HOST
+      # - key: DB_PORT
+      # - key: DB_NAME
+      # - key: DB_USER
+      # - key: DB_PASSWORD
+      # - key: DB_SSL
+      #   value: "true"
+      # Authentication
+      # - key: JWT_SECRET
+      # External APIs
+      # - key: OPENWEATHERMAP_API_KEY
+      # - key: TAVILY_API_KEY
+      # - key: GOOGLE_EARTH_ENGINE_SERVICE_ACCOUNT_KEY
+      # - key: GOOGLE_CLOUD_PROJECT_ID
+      # Clerk
+      # - key: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+      # - key: CLERK_SECRET_KEY
+
